@@ -7,9 +7,9 @@
 **Plataforma web de evaluación neuropsicológica digital**
 *La máquina mide. El psicólogo decide.*
 
-![Estado](https://img.shields.io/badge/estado-en%20desarrollo-62d6f2?style=flat-square)
+![Estado](https://img.shields.io/badge/estado-investigaci%C3%B3n%20en%20curso-62d6f2?style=flat-square)
 ![Pruebas](https://img.shields.io/badge/pruebas-12%20adultos%20%C2%B7%2010%20ni%C3%B1os-a78bfa?style=flat-square)
-![Registro](https://img.shields.io/badge/software-registrado%20DNDA-f0a3c4?style=flat-square)
+![Registro](https://img.shields.io/badge/registro%20DNDA-en%20tr%C3%A1mite-f0a3c4?style=flat-square)
 ![Hecho en](https://img.shields.io/badge/hecho%20en-Colombia-f6c177?style=flat-square)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24637019.svg)](https://doi.org/10.5281/zenodo.24637019)
 
@@ -135,7 +135,7 @@ El código fuente completo, los modelos de IA, los criterios de calificación y 
 - **RedCOLSI · Encuentro Departamental de Semilleros de Investigación** (Nodo Norte de Santander, 2026): presentado con muy buena calificación.
 - **RedCOLSI · Encuentro Nacional de Semilleros de Investigación (ENISI) 2026:** participación con muy buena calificación.
 - Ponencia aceptada en el congreso internacional **CIITEC-USAM 2026**.
-- Software registrado ante la **Dirección Nacional de Derecho de Autor de Colombia** (2026).
+- Solicitud de registro del software radicada ante la **Dirección Nacional de Derecho de Autor de Colombia** (noviembre de 2026, en trámite).
 - Archivado en **Zenodo (CERN)** con DOI [10.5281/zenodo.24637019](https://doi.org/10.5281/zenodo.24637019).
 
 ## 👥 Autores
