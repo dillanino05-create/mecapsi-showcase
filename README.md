@@ -45,17 +45,7 @@ Las pruebas neuropsicológicas en papel registran *qué* respondió la persona. 
 
 Todas las pruebas siguen el mismo camino:
 
-```mermaid
-flowchart LR
-    A["👤 Datos del<br/>evaluado"] --> B["📖 Instrucciones<br/>escritas y habladas"]
-    B --> C["🧪 Práctica<br/>corta"]
-    C --> D["⏱️ Prueba<br/>ensayo por ensayo"]
-    D --> E["📊 Informe<br/>descriptivo"]
-    D -. "en segundo plano" .-> T["🖱️ Ratón 60 Hz<br/>👁️ Mirada · parpadeo<br/>🪟 Foco de ventana"]
-    T -.-> E
-    E --> F["🧠 El psicólogo<br/>interpreta y decide"]
-    style F fill:#62d6f2,color:#060a13,stroke:#62d6f2
-```
+<img src="assets/diagrams/flujo.png" alt="Flujo: datos del evaluado, instrucciones, práctica, prueba con telemetría en segundo plano, informe descriptivo y decisión del psicólogo" width="100%">
 
 ## 🧪 Pruebas
 
@@ -112,32 +102,7 @@ La sección **Contexto de la sesión** alinea cada ensayo con la mirada, el rat�
 
 ## 🏗️ Arquitectura
 
-```mermaid
-flowchart TB
-    subgraph Cliente["🌐 Navegador del evaluado"]
-        SPA["Aplicación web<br/>JavaScript · HTML · CSS"]
-        GL["Escena 3D<br/>WebGL"]
-        FM["Análisis facial<br/>en el navegador"]
-        TEL["Telemetría<br/>ratón 60 Hz · foco"]
-    end
-    subgraph Servidor["🐍 API"]
-        API["FastAPI"]
-        IA["Modelos MLP<br/>Keras / TensorFlow<br/>perfiles descriptivos"]
-        XL["Reportes<br/>Excel / CSV"]
-    end
-    subgraph Datos["🔐 Datos"]
-        DB[("PostgreSQL<br/>seguridad por fila")]
-        AUTH["Autenticación"]
-    end
-    SPA --> API
-    TEL --> SPA
-    FM --> SPA
-    API --> IA
-    API --> XL
-    API --> DB
-    SPA --> AUTH
-    AUTH --> DB
-```
+<img src="assets/diagrams/arquitectura.png" alt="Arquitectura: navegador con app web, telemetría, análisis facial y escena 3D; API FastAPI con modelos MLP y reportes; base de datos PostgreSQL con seguridad por fila" width="80%">
 
 - **Guardado resistente:** si el servidor falla, la evaluación se reintenta, se guarda en el equipo y se envía sola después. La pantalla nunca dice «guardado» si no lo está.
 - **Aislamiento:** cada psicólogo solo ve a sus propios pacientes (políticas de seguridad por fila en la base de datos). El registro público está cerrado.
