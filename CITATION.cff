@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si usas o mencionas MecaPsi en un trabajo académico, cítalo así."
+type: software
+title: "MecaPsi: plataforma web de evaluación neuropsicológica digital"
+abstract: >-
+  MecaPsi es una plataforma web que permite a profesionales de la psicología aplicar
+  pruebas computarizadas de atención, funciones ejecutivas, memoria y velocidad motora,
+  registrar telemetría de la sesión (ratón, mirada, foco de la ventana) y obtener informes
+  descriptivos. Es una herramienta de apoyo: no emite diagnósticos.
+authors:
+  - given-names: "Dilan Alejandro"
+    family-names: "Lamus Pabón"
+    orcid: "https://orcid.org/0009-0000-4076-5575"
+keywords:
+  - neuropsicología
+  - evaluación digital
+  - biomarcadores digitales
+  - telemetría
+  - psicometría
+license-url: "https://github.com/dillanino05-create/mecapsi-showcase/blob/main/LICENSE"
+repository-code: "https://github.com/dillanino05-create/mecapsi-showcase"
+date-released: "2026-11-28"
