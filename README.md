@@ -138,7 +138,10 @@ El código fuente completo, los modelos de IA, los criterios de calificación y 
 
 ## 👥 Autores
 
-**Dilan Alejandro Lamus Pabón** · [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--4076--5575-a6ce39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0000-4076-5575)
+- **Dilan Alejandro Lamus Pabón** · [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--4076--5575-a6ce39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0000-4076-5575)
+- **Ximena Mora** · coautora
+- **Andrea Victoria** · coautora
+- **Jeisson Martínez** · profesor y coautor
 
 Desarrollado en Colombia. Para citar este trabajo, usa el botón **«Cite this repository»** (archivo [CITATION.cff](CITATION.cff)).
 
