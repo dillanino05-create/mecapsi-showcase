@@ -131,7 +131,9 @@ El código fuente completo, los modelos de IA, los criterios de calificación y 
 
 ## 🎓 Investigación y reconocimientos
 
-- Ponencia aceptada en el congreso **CIITEC-USAM 2026**.
+- **RedCOLSI · Encuentro Departamental de Semilleros de Investigación** (Nodo Norte de Santander, 2026): presentado con muy buena calificación.
+- **RedCOLSI · Encuentro Nacional de Semilleros de Investigación (ENISI) 2026:** participación con muy buena calificación.
+- Ponencia aceptada en el congreso internacional **CIITEC-USAM 2026**.
 - Software registrado ante la **Dirección Nacional de Derecho de Autor de Colombia** (2026).
 
 ## 👥 Autores
