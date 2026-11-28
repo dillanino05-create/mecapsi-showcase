@@ -11,6 +11,7 @@
 ![Pruebas](https://img.shields.io/badge/pruebas-12%20adultos%20%C2%B7%2010%20ni%C3%B1os-a78bfa?style=flat-square)
 ![Registro](https://img.shields.io/badge/software-registrado%20DNDA-f0a3c4?style=flat-square)
 ![Hecho en](https://img.shields.io/badge/hecho%20en-Colombia-f6c177?style=flat-square)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24637019.svg)](https://doi.org/10.5281/zenodo.24637019)
 
 [Demo en video](#-demo) · [Cómo funciona](#-cómo-funciona) · [Pruebas](#-pruebas) · [Telemetría](#-telemetría-de-la-sesión) · [Arquitectura](#-arquitectura) · [Ética](#-principios)
 
@@ -135,6 +136,7 @@ El código fuente completo, los modelos de IA, los criterios de calificación y 
 - **RedCOLSI · Encuentro Nacional de Semilleros de Investigación (ENISI) 2026:** participación con muy buena calificación.
 - Ponencia aceptada en el congreso internacional **CIITEC-USAM 2026**.
 - Software registrado ante la **Dirección Nacional de Derecho de Autor de Colombia** (2026).
+- Archivado en **Zenodo (CERN)** con DOI [10.5281/zenodo.24637019](https://doi.org/10.5281/zenodo.24637019).
 
 ## 👥 Autores
 
