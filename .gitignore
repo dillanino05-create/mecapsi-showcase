@@ -1,0 +1,14 @@
+# Nunca subir secretos ni datos
+.env
+.env.*
+*.key
+*.pem
+*.keras
+*.joblib
+*.h5
+*.xlsx
+*.csv
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

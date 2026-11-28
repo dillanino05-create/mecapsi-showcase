@@ -1,0 +1,27 @@
+{
+  "_nota": "Ejemplo ILUSTRATIVO con datos ficticios. Muestra la forma general de una sesión; no es el esquema completo de producción.",
+  "sesion": {
+    "id": "demo-0001",
+    "prueba": "atencion_sostenida",
+    "paradigma": "SART",
+    "fecha": "2026-11-26",
+    "evaluado": { "codigo": "DEMO-A44935", "edad": 36, "lateralidad": "diestro" },
+    "telemetria_activa": { "raton_60hz": true, "camara": true, "grabacion_pantalla": false, "foco_ventana": true }
+  },
+  "resultados": {
+    "tipo": "descriptivo",
+    "errores_comision": 3,
+    "omisiones": 1,
+    "tr_medio_ms": 412,
+    "variabilidad_cv": 0.19,
+    "por_mitad": [
+      { "mitad": 1, "tr_medio_ms": 398, "comisiones": 1 },
+      { "mitad": 2, "tr_medio_ms": 426, "comisiones": 2 }
+    ]
+  },
+  "contexto_de_la_sesion": [
+    { "ensayo": 35, "resultado": "error", "mirada_fuera": true, "ventana_sin_foco": false },
+    { "ensayo": 82, "resultado": "error", "mirada_fuera": true, "ventana_sin_foco": false }
+  ],
+  "aviso": "Herramienta de contexto. La interpretación y cualquier diagnóstico corresponden siempre al profesional."
+}
