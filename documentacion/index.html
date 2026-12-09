@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MecaPsi · Project documentation</title>
+<meta name="description" content="MecaPsi: digital neuropsychological assessment platform that records how a person responds. Context for the psychologist, never a diagnosis.">
+<link rel="icon" href="media/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1117;--bg2:#121a23;--card:#16202b;--line:#243241;
+  --ink:#eaf1f7;--ink2:#a9b8c6;--ink3:#7b8b9b;
+  --cyan:#62d6f2;--violet:#a78bfa;--pink:#f0a3c4;--gold:#f6c177;--green:#86e0a8;
+  --display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,sans-serif;
+  --r:14px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:var(--cyan)}
+html[data-lang="en"] [lang="es"]:not(html),html[data-lang="es"] [lang="en"]:not(html){display:none!important}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{padding:84px 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em;color:var(--ink2)}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:14px}
+.lead{font-size:1.12rem;max-width:62ch}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(12,17,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.1rem var(--display);color:var(--ink);text-decoration:none}
+.brand img{width:28px;height:28px}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:.9rem}
+.nav a{color:var(--ink2);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--ink2);font:600 .8rem var(--body);padding:7px 12px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--cyan);color:#06222b}
+@media (max-width:820px){.nav{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{padding:76px 0 64px;position:relative;overflow:hidden;border:0}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem)}
+.hero h1>span{display:block;font-size:.62em;margin-top:.25em;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.tag{display:inline-flex;gap:8px;flex-wrap:wrap;margin:6px 0 26px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.8rem;color:var(--ink2);background:var(--bg2)}
+.chip b{color:var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.trace{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.trace svg{width:100%;height:auto}
+.trace .cap{font-size:.78rem;color:var(--ink3);margin-top:8px;display:flex;justify-content:space-between;gap:10px}
+.path{fill:none;stroke:url(#g);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 6s ease-in-out infinite}
+.tgt{fill:var(--bg);stroke:var(--ink3);stroke-width:1.5}
+.hit{fill:var(--cyan);opacity:0;animation:pop 6s infinite}
+@keyframes draw{0%{stroke-dashoffset:1400}70%,100%{stroke-dashoffset:0}}
+@keyframes pop{0%,100%{opacity:0}}
+.hit.h1{animation-name:p1}.hit.h2{animation-name:p2}.hit.h3{animation-name:p3}.hit.h4{animation-name:p4}
+@keyframes p1{0%,14%{opacity:0}16%,92%{opacity:1}100%{opacity:0}}
+@keyframes p2{0%,32%{opacity:0}34%,92%{opacity:1}100%{opacity:0}}
+@keyframes p3{0%,50%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+@keyframes p4{0%,68%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.readout div{background:var(--card);border-radius:10px;padding:8px 10px}
+.readout span{display:block;font-size:.7rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.readout b{font:600 1.05rem var(--body);font-variant-numeric:tabular-nums}
+
+.callout{border-left:3px solid var(--pink);background:var(--bg2);padding:16px 20px;border-radius:0 var(--r) var(--r) 0;margin-top:28px;max-width:70ch}
+.callout p{margin:0;color:var(--ink)}
+
+/* compare table */
+.cmp{width:100%;border-collapse:collapse;margin-top:26px;font-size:.95rem}
+.cmp th,.cmp td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{color:var(--ink3);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.cmp td:first-child{color:var(--ink);font-weight:500}
+.cmp td:last-child{color:var(--cyan)}
+
+/* video */
+.vids{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:28px}
+@media (max-width:900px){.vids{grid-template-columns:1fr}}
+.vid{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.vid video{width:100%;aspect-ratio:16/9;background:#000}
+.vid figcaption{padding:12px 16px;font-size:.85rem;color:var(--ink2)}
+
+/* status legend + tests */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0 30px;font-size:.85rem}
+.st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.st.ai{background:rgba(98,214,242,.14);color:var(--cyan);border:1px solid rgba(98,214,242,.4)}
+.st.dg{background:rgba(167,139,250,.12);color:var(--violet);border:1px solid rgba(167,139,250,.35)}
+.st.dev{background:rgba(246,193,119,.12);color:var(--gold);border:1px solid rgba(246,193,119,.35)}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:820px){.feat{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:6px}
+.card img{border-radius:10px;border:1px solid var(--line);margin:4px 0 12px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.card ul{margin:4px 0 0;padding-left:18px;color:var(--ink2);font-size:.92rem}
+.group{margin-top:56px}
+.group>h3{font-size:1.5rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:14px}
+.tbl th,.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{color:var(--ink3);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.tbl td b{color:var(--ink)}
+.tbl td{color:var(--ink2)}
+.scroll{overflow-x:auto}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:18px}
+.games figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.games img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.games figcaption{padding:9px 12px;font-size:.84rem;color:var(--ink)}
+.games figcaption small{display:block;color:var(--ink3);font-size:.74rem}
+
+/* telemetry */
+.charts{display:grid;gap:22px;margin-top:26px}
+.charts img{border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.small{font-size:.8rem;color:var(--ink3)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat b{display:block;font:700 2.1rem var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--ink2)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;counter-increment:s}
+.step::before{content:counter(s,decimal-leading-zero);font:600 .8rem var(--body);color:var(--cyan);display:block;margin-bottom:8px}
+.step h4{margin:0 0 6px;font-size:1rem}
+.step p{font-size:.9rem;margin:0}
+
+.credits{columns:2;gap:30px;font-size:.92rem;color:var(--ink2);padding-left:18px}
+@media (max-width:700px){.credits{columns:1}}
+.credits li{margin-bottom:6px;break-inside:avoid}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.gallery figure{margin:0}
+.gallery img{border-radius:10px;border:1px solid var(--line)}
+.gallery figcaption{font-size:.8rem;color:var(--ink3);margin-top:6px}
+
+.team{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:20px}
+@media (max-width:820px){.team{grid-template-columns:1fr}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;background:var(--bg2)}
+.btn:hover{border-color:var(--cyan)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink3)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.path,.hit{animation:none;stroke-dashoffset:0;opacity:1}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="media/logo-mark.png" alt="">MecaPsi</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#video"><span lang="en">Video</span><span lang="es">Video</span></a>
+      <a href="#tests"><span lang="en">Tests</span><span lang="es">Pruebas</span></a>
+      <a href="#telemetry"><span lang="en">Telemetry</span><span lang="es">Telemetría</span></a>
+      <a href="#ai"><span lang="en">AI</span><span lang="es">IA</span></a>
+      <a href="#results"><span lang="en">Results</span><span lang="es">Resultados</span></a>
+      <a href="#team"><span lang="en">Team</span><span lang="es">Equipo</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span lang="en">XIX Robotics Olympiad · Senior Exhibition</span><span lang="es">XIX Olimpiadas de Robótica · Exhibición Senior</span></span>
+      <h1>MecaPsi<br><span lang="en">The machine <em>measures</em>.<br>The psychologist decides.</span><span lang="es">La máquina <em>mide</em>.<br>El psicólogo decide.</span></h1>
+      <p class="lead" lang="en">A web platform that digitizes neuropsychological tests and records not only <b>what</b> a person answers, but <b>how</b>: reaction time per trial, hand movement sampled at 60&nbsp;Hz, gaze, blinking and window focus. It gives the professional more context. It never diagnoses.</p>
+      <p class="lead" lang="es">Plataforma web que digitaliza pruebas neuropsicológicas y registra no solo <b>qué</b> responde la persona, sino <b>cómo</b>: tiempo de reacción por ensayo, movimiento de la mano muestreado a 60&nbsp;Hz, mirada, parpadeo y foco de la ventana. Le da más contexto al profesional. Nunca diagnostica.</p>
+      <div class="tag">
+        <span class="chip"><b>12</b> <span lang="en">adult tests</span><span lang="es">pruebas de adultos</span></span>
+        <span class="chip"><b>10</b> <span lang="en">children's games</span><span lang="es">juegos infantiles</span></span>
+        <span class="chip"><span lang="en">AI in</span><span lang="es">IA en</span> <b>3</b> <span lang="en">tests</span><span lang="es">pruebas</span></span>
+        <span class="chip"><span lang="en">Research in progress · TRL 4</span><span lang="es">Investigación en curso · TRL 4</span></span>
+      </div>
+    </div>
+    <figure class="trace" aria-label="Animated mouse trajectory">
+      <svg viewBox="0 0 420 260" role="img">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#62d6f2"/></linearGradient></defs>
+        <g stroke="#243241" stroke-width="1">
+          <line x1="0" y1="65" x2="420" y2="65"/><line x1="0" y1="130" x2="420" y2="130"/><line x1="0" y1="195" x2="420" y2="195"/>
+        </g>
+        <circle class="tgt" cx="70" cy="60" r="16"/><circle class="tgt" cx="190" cy="190" r="16"/>
+        <circle class="tgt" cx="290" cy="70" r="16"/><circle class="tgt" cx="370" cy="200" r="16"/>
+        <path class="path" d="M20 230 C 40 150, 50 90, 70 60 S 120 70, 150 130 C 165 160, 170 200, 190 190 C 215 175, 230 60, 262 64 C 280 66, 285 72, 290 70 C 320 64, 300 130, 330 170 C 345 190, 352 214, 360 205 C 366 198, 372 203, 370 200"/>
+        <circle class="hit h1" cx="70" cy="60" r="6"/><circle class="hit h2" cx="190" cy="190" r="6"/>
+        <circle class="hit h3" cx="290" cy="70" r="6"/><circle class="hit h4" cx="370" cy="200" r="6"/>
+      </svg>
+      <div class="readout" aria-live="off">
+        <div><span lang="en">Reaction</span><span lang="es">Reacción</span><b id="rt">— ms</b></div>
+        <div><span lang="en">Speed</span><span lang="es">Velocidad</span><b id="sp">— px/s</b></div>
+        <div><span lang="en">Hesitation</span><span lang="es">Duda</span><b id="hz">—</b></div>
+      </div>
+      <figcaption class="cap"><span lang="en">Illustrative animation · synthetic data</span><span lang="es">Animación ilustrativa · datos sintéticos</span><span>60 Hz</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="callout reveal">
+      <p lang="en"><b>MecaPsi never replaces the psychologist.</b> It is a context tool, like the lab tests a doctor orders before deciding. It describes the session; the professional interprets it and decides.</p>
+      <p lang="es"><b>MecaPsi nunca reemplaza al psicólogo.</b> Es una herramienta de contexto, como los exámenes que el médico pide antes de decidir. Describe la sesión; el profesional la interpreta y decide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">The problem</span><span lang="es">El problema</span></span>
+    <h2><span lang="en">Paper records the answer. It loses the process.</span><span lang="es">El papel registra la respuesta. Pierde el proceso.</span></h2>
+    <p class="lead" lang="en">Paper-and-pencil tests are scored by hand with a stopwatch. Two people with the same score may have reached it very differently: one steady, one tired and hesitant. That difference is invisible on paper.</p>
+    <p class="lead" lang="es">Las pruebas de lápiz y papel se califican a mano y con cronómetro. Dos personas con el mismo puntaje pudieron llegar a él de forma muy distinta: una estable, otra cansada y dudosa. Esa diferencia en papel no se ve.</p>
+    <div class="scroll">
+    <table class="cmp">
+      <thead><tr><th></th><th><span lang="en">On paper</span><span lang="es">En papel</span></th><th><span lang="en">With MecaPsi</span><span lang="es">Con MecaPsi</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="en">Reaction times</span><span lang="es">Tiempos de reacción</span></td><td><span lang="en">Manual stopwatch</span><span lang="es">Cronómetro manual</span></td><td><span lang="en">Millisecond precision, trial by trial</span><span lang="es">Precisión de milisegundos, ensayo por ensayo</span></td></tr>
+        <tr><td><span lang="en">Scoring</span><span lang="es">Calificación</span></td><td><span lang="en">Manual, error-prone</span><span lang="es">Manual, propensa a errores</span></td><td><span lang="en">Automatic and reproducible</span><span lang="es">Automática y reproducible</span></td></tr>
+        <tr><td><span lang="en">Response process</span><span lang="es">Proceso de respuesta</span></td><td><span lang="en">Invisible</span><span lang="es">Invisible</span></td><td><span lang="en">Mouse at 60 Hz, gaze, blinking, window focus</span><span lang="es">Ratón a 60 Hz, mirada, parpadeo, foco de ventana</span></td></tr>
+        <tr><td><span lang="en">Follow-up</span><span lang="es">Seguimiento</span></td><td><span lang="en">Comparing sheets</span><span lang="es">Comparar hojas</span></td><td><span lang="en">Session-to-session comparison</span><span lang="es">Comparación entre sesiones</span></td></tr>
+        <tr><td><span lang="en">Clinical decision</span><span lang="es">Decisión clínica</span></td><td><span lang="en">Psychologist</span><span lang="es">Psicólogo</span></td><td><b><span lang="en">Psychologist (that does not change)</span><span lang="es">Psicólogo (eso no cambia)</span></b></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">See it working</span><span lang="es">Míralo funcionando</span></span>
+    <h2><span lang="en">Video and demo</span><span lang="es">Video y demostración</span></h2>
+    <p class="lead" lang="en">The live demonstration happens at the stand. These recordings are complementary material, not a substitute for it.</p>
+    <p class="lead" lang="es">La demostración en vivo se hace en el stand. Estas grabaciones son material complementario, no lo sustituyen.</p>
+    <div class="vids">
+      <figure class="vid">
+        <video controls preload="metadata" poster="media/poster.jpg" src="media/mecapsi_narrado.mp4"></video>
+        <figcaption><span lang="en">Narrated overview, 56 s (Spanish audio)</span><span lang="es">Presentación narrada, 56 s</span></figcaption>
+      </figure>
+      <figure class="vid">
+        <video autoplay muted loop playsinline preload="metadata" src="../assets/mecapsi_demo.mp4"></video>
+        <figcaption><span lang="en">Platform walkthrough, 37 s loop</span><span lang="es">Recorrido por la plataforma, 37 s en bucle</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></span>
+    <h2><span lang="en">Every test follows the same pipeline</span><span lang="es">Todas las pruebas siguen el mismo camino</span></h2>
+    <div class="steps">
+      <div class="step"><h4><span lang="en">Measure</span><span lang="es">Medir</span></h4><p lang="en">The person takes the test in the browser. Each click, cursor sample and stimulus is time-stamped.</p><p lang="es">La persona hace la prueba en el navegador. Cada clic, muestra del cursor y estímulo lleva marca de tiempo.</p></div>
+      <div class="step"><h4><span lang="en">Acquire signals</span><span lang="es">Adquirir señales</span></h4><p lang="en">Optional camera (face landmarks: gaze and blinking) and screen recording, always with consent.</p><p lang="es">Cámara opcional (puntos faciales: mirada y parpadeo) y grabación de pantalla, siempre con consentimiento.</p></div>
+      <div class="step"><h4><span lang="en">Process</span><span lang="es">Procesar</span></h4><p lang="en">Scores, kinematics (speed, jerk, tremor), fatigue curves and, where available, AI pattern description.</p><p lang="es">Puntajes, cinemática (velocidad, sacudida, temblor), curvas de fatiga y, donde existe, descripción de patrones con IA.</p></div>
+      <div class="step"><h4><span lang="en">Report</span><span lang="es">Informar</span></h4><p lang="en">A descriptive report, Excel and CSV. The psychologist reads it and decides.</p><p lang="es">Informe descriptivo, Excel y CSV. El psicólogo lo lee y decide.</p></div>
+    </div>
+    <img src="../assets/diagrams/flujo.png" alt="Pipeline diagram" style="margin-top:28px;border-radius:var(--r);border:1px solid var(--line)" loading="lazy">
+  </div>
+</section>
+
+<!-- TESTS -->
+<section id="tests">
+  <div class="wrap">
+    <div class="reveal">
+    <span class="eyebrow"><span lang="en">What exists today</span><span lang="es">Lo que hay hoy</span></span>
+    <h2><span lang="en">Tests and their status</span><span lang="es">Pruebas y su estado</span></h2>
+    <p class="lead" lang="en">We are honest about what is finished. Every test below is digitized and runs end to end. Only some already have their own AI model; the rest are next.</p>
+    <p class="lead" lang="es">Somos honestos con lo que está terminado. Todas las pruebas de abajo están digitalizadas y funcionan de punta a punta. Solo algunas tienen ya su propio modelo de IA; las demás vienen en camino.</p>
+    <div class="legend">
+      <span class="st ai">● <span lang="en">Digitized + AI</span><span lang="es">Digitalizada + IA</span></span>
+      <span class="st dg">● <span lang="en">Digitized, no AI yet</span><span lang="es">Digitalizada, sin IA aún</span></span>
+      <span class="st dev">● <span lang="en">AI in development</span><span lang="es">IA en desarrollo</span></span>
+    </div>
+    </div>
+
+    <h3 class="reveal"><span lang="en">The original tests</span><span lang="es">Las pruebas originales</span></h3>
+    <div class="feat">
+      <article class="card reveal">
+        <div class="top"><h3><span lang="en">Crossed Lines (PLC)</span><span lang="es">Líneas Cruzadas (PLC)</span></h3><span class="st ai">AI</span></div>
+        <img src="../assets/screenshots/04_lineas_cruzadas.jpg" alt="Crossed Lines test" loading="lazy">
+        <p lang="en">MecaPsi's own cancellation test, where the project started. The person scans pages of symbols and marks the targets. It describes selective attention and fatigue page by page.</p>
+        <p lang="es">Prueba de cancelación propia de MecaPsi, donde empezó el proyecto. La persona recorre páginas de símbolos y marca los objetivos. Describe atención selectiva y fatiga página a página.</p>
+        <ul lang="en"><li>16-variable vector (speed, errors, consistency, fatigue drop)</li><li>MLP neural network (Keras) + Bayesian and rule experts that explain their decision</li><li>Own norms not yet calculated: the report says so</li></ul>
+        <ul lang="es"><li>Vector de 16 variables (velocidad, errores, consistencia, caída por fatiga)</li><li>Red neuronal MLP (Keras) + expertos bayesianos y de reglas que explican su decisión</li><li>Aún sin normas propias: el informe lo declara</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="top"><h3><span lang="en">Corsi Blocks</span><span lang="es">Bloques de Corsi</span></h3><span class="st ai">AI</span></div>
+        <img src="../assets/screenshots/05_bloques_corsi.jpg" alt="Corsi blocks test" loading="lazy">
+        <p lang="en">Visuospatial memory span: blocks light up in sequence and the person repeats it, forward, backward or dual. Validated against published adult norms.</p>
+        <p lang="es">Memoria visoespacial: los bloques se encienden en secuencia y la persona la repite, en orden directo, inverso o dual. Contrastada con normas publicadas para adultos.</p>
+        <ul lang="en"><li>Mean span 6.26 in our sample, consistent with published adult norms</li><li>AI council of experts with an explanation for each result</li></ul>
+        <ul lang="es"><li>Span medio de 6,26 en nuestra muestra, coherente con normas publicadas para adultos</li><li>Consejo de expertos de IA con explicación de cada resultado</li></ul>
+      </article>
+    </div>
+
+    <div class="group">
+      <div class="reveal">
+      <div class="top" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h3 style="margin:0"><span lang="en">Children's version · Bright Minds</span><span lang="es">Versión infantil · Bright Minds</span></h3><span class="st ai"><span lang="en">Magic Blocks: AI</span><span lang="es">Bloques Mágicos: IA</span></span><span class="st dg"><span lang="en">9 games: no AI yet</span><span lang="es">9 juegos: sin IA aún</span></span></div>
+      <p class="lead" style="margin-top:12px" lang="en">A world of games so children are assessed without it feeling like an exam: spoken instructions, guardian consent, a report for the professional and another for the family. <b>Magic Blocks</b> (children's Corsi) has its own neural network (MLP 128-64, trained on synthetic data calibrated with a provisional norm, 83.8% on held-out synthetic data).</p>
+      <p class="lead" style="margin-top:12px" lang="es">Un mundo de juegos para evaluar a niños sin que se sienta como un examen: instrucciones habladas, consentimiento del tutor, un informe para el profesional y otro para la familia. <b>Bloques Mágicos</b> (Corsi infantil) tiene su propia red neuronal (MLP 128-64, entrenada con datos sintéticos calibrados con un baremo provisional, 83,8 % en datos sintéticos de prueba).</p>
+      </div>
+      <div class="games reveal">
+        <figure><img src="media/bright/bm-00-menu.png" alt="" loading="lazy"><figcaption><span lang="en">Game world</span><span lang="es">Mundo de juegos</span><small><span lang="en">Menu</span><span lang="es">Menú</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-corsi.png" alt="" loading="lazy"><figcaption><span lang="en">Magic Blocks</span><span lang="es">Bloques Mágicos</span><small><span lang="en">Visuospatial memory · AI</span><span lang="es">Memoria visoespacial · IA</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-hf.png" alt="" loading="lazy"><figcaption><span lang="en">Hearts and Flowers</span><span lang="es">Corazones y Flores</span><small><span lang="en">Inhibition and switching</span><span lang="es">Inhibición y cambio</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-flanker.png" alt="" loading="lazy"><figcaption><span lang="en">Fish in a Row</span><span lang="es">Peces en Fila</span><small><span lang="en">Selective attention</span><span lang="es">Atención selectiva</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-daynight.png" alt="" loading="lazy"><figcaption><span lang="en">Day and Night</span><span lang="es">Día y Noche</span><small><span lang="en">Inhibitory control</span><span lang="es">Control inhibitorio</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-gonogo.png" alt="" loading="lazy"><figcaption><span lang="en">Attentive Zoo</span><span lang="es">Zoológico Atento</span><small><span lang="en">Go / no-go</span><span lang="es">Responder / frenar</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-dccs.png" alt="" loading="lazy"><figcaption><span lang="en">Changing Cards</span><span lang="es">Cartas que Cambian</span><small><span lang="en">Cognitive flexibility</span><span lang="es">Flexibilidad cognitiva</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-cancel.png" alt="" loading="lazy"><figcaption><span lang="en">Shape Hunt</span><span lang="es">Caza de Figuras</span><small><span lang="en">Visual search</span><span lang="es">Búsqueda visual</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-digits.png" alt="" loading="lazy"><figcaption><span lang="en">Travelling Numbers</span><span lang="es">Números Viajeros</span><small><span lang="en">Working memory</span><span lang="es">Memoria de trabajo</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-tower.png" alt="" loading="lazy"><figcaption><span lang="en">Color Tower</span><span lang="es">Torre de Colores</span><small><span lang="en">Planning</span><span lang="es">Planificación</span></small></figcaption></figure>
+        <figure><img src="media/bright/bm-play-ant.png" alt="" loading="lazy"><figcaption><span lang="en">Explorers</span><span lang="es">Exploradores</span><small><span lang="en">Attention networks</span><span lang="es">Redes atencionales</span></small></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="group reveal">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><h3 style="margin:0"><span lang="en">Adult battery · 10 more tests</span><span lang="es">Batería de adultos · 10 pruebas más</span></h3><span class="st dg"><span lang="en">Digitized</span><span lang="es">Digitalizadas</span></span><span class="st dev"><span lang="en">AI per test: in development</span><span lang="es">IA por prueba: en desarrollo</span></span></div>
+      <p class="lead" style="margin-top:12px" lang="en">Own implementations of paradigms widely used in research. They already record, score, save and report with the same telemetry. Each one will get its own AI model, one at a time.</p>
+      <p class="lead" style="margin-top:12px" lang="es">Implementaciones propias de paradigmas muy usados en investigación. Ya registran, califican, guardan e informan con la misma telemetría. Cada una tendrá su propio modelo de IA, una por una.</p>
+      <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th><span lang="en">Domain</span><span lang="es">Dominio</span></th><th><span lang="en">Test</span><span lang="es">Prueba</span></th><th><span lang="en">Reference paradigm</span><span lang="es">Paradigma</span></th><th><span lang="en">Describes</span><span lang="es">Describe</span></th></tr></thead>
+        <tbody>
+          <tr><td><span lang="en">Attention</span><span lang="es">Atención</span></td><td><b><span lang="en">Sustained Attention</span><span lang="es">Atención Sostenida</span></b></td><td>SART</td><td><span lang="en">Sustained attention, impulse control</span><span lang="es">Atención sostenida, control de impulsos</span></td></tr>
+          <tr><td><span lang="en">Attention</span><span lang="es">Atención</span></td><td><b><span lang="en">Psychomotor Vigilance</span><span lang="es">Vigilancia Psicomotora</span></b></td><td>PVT</td><td><span lang="en">Alertness and lapses</span><span lang="es">Alerta y lapsos</span></td></tr>
+          <tr><td><span lang="en">Executive</span><span lang="es">Ejecutivas</span></td><td><b><span lang="en">Card Sorting</span><span lang="es">Clasificación de Cartas</span></b></td><td><span lang="en">Rule-switch sorting</span><span lang="es">Cambio de regla</span></td><td><span lang="en">Flexibility, perseveration</span><span lang="es">Flexibilidad, perseveración</span></td></tr>
+          <tr><td><span lang="en">Executive</span><span lang="es">Ejecutivas</span></td><td><b><span lang="en">Word and Color</span><span lang="es">Palabra y Color</span></b></td><td>Stroop</td><td><span lang="en">Inhibitory control</span><span lang="es">Control inhibitorio</span></td></tr>
+          <tr><td><span lang="en">Executive</span><span lang="es">Ejecutivas</span></td><td><b><span lang="en">Stop Signal</span><span lang="es">Señal de Alto</span></b></td><td><span lang="en">Adaptive stop-signal</span><span lang="es">Stop-signal adaptativo</span></td><td><span lang="en">Stopping an initiated response</span><span lang="es">Frenar una respuesta iniciada</span></td></tr>
+          <tr><td><span lang="en">Executive</span><span lang="es">Ejecutivas</span></td><td><b><span lang="en">Trails A·B</span><span lang="es">Rutas A·B</span></b></td><td><span lang="en">Trail making</span><span lang="es">Trazado de rutas</span></td><td><span lang="en">Visuomotor speed, switching</span><span lang="es">Velocidad visomotora, alternancia</span></td></tr>
+          <tr><td><span lang="en">Memory</span><span lang="es">Memoria</span></td><td><b><span lang="en">N-back Memory</span><span lang="es">Memoria N-atrás</span></b></td><td>N-back</td><td><span lang="en">Working memory under load</span><span lang="es">Memoria de trabajo con carga</span></td></tr>
+          <tr><td><span lang="en">Memory</span><span lang="es">Memoria</span></td><td><b><span lang="en">Word List</span><span lang="es">Lista de Palabras</span></b></td><td><span lang="en">Verbal learning</span><span lang="es">Aprendizaje verbal</span></td><td><span lang="en">Immediate and delayed recall</span><span lang="es">Recuerdo inmediato y diferido</span></td></tr>
+          <tr><td><span lang="en">Speed</span><span lang="es">Velocidad</span></td><td><b><span lang="en">Symbol Code</span><span lang="es">Clave de Símbolos</span></b></td><td><span lang="en">Digit-symbol</span><span lang="es">Dígito-símbolo</span></td><td><span lang="en">Processing speed</span><span lang="es">Velocidad de procesamiento</span></td></tr>
+          <tr><td><span lang="en">Motor</span><span lang="es">Motricidad</span></td><td><b><span lang="en">Finger Tapping</span><span lang="es">Golpeteo Digital</span></b></td><td>Finger tapping</td><td><span lang="en">Fine motor speed, laterality</span><span lang="es">Motricidad fina, lateralidad</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="gallery">
+        <figure><img src="../assets/screenshots/06_clasificacion_cartas.jpg" alt="" loading="lazy"><figcaption><span lang="en">Card Sorting</span><span lang="es">Clasificación de Cartas</span></figcaption></figure>
+        <figure><img src="../assets/screenshots/07_palabra_color.jpg" alt="" loading="lazy"><figcaption><span lang="en">Word and Color</span><span lang="es">Palabra y Color</span></figcaption></figure>
+        <figure><img src="../assets/screenshots/08_rutas_ab.jpg" alt="" loading="lazy"><figcaption><span lang="en">Trails A·B</span><span lang="es">Rutas A·B</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TELEMETRY -->
+<section id="telemetry">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">Instrumentation and data acquisition</span><span lang="es">Instrumentación y adquisición de datos</span></span>
+    <h2><span lang="en">Signals paper cannot see</span><span lang="es">Señales que el papel no ve</span></h2>
+    <p class="lead" lang="en">The browser becomes a measuring instrument: the cursor is sampled at 60 Hz and every response is time-stamped after the real screen paint. From those signals we derive speed, acceleration, jerk and a tremor estimate, and we align each trial with gaze and window focus.</p>
+    <p class="lead" lang="es">El navegador se vuelve un instrumento de medida: el cursor se muestrea a 60 Hz y cada respuesta lleva marca de tiempo tras el pintado real de la pantalla. De esas señales se derivan velocidad, aceleración, sacudida y una estimación de temblor, y cada ensayo se alinea con la mirada y el foco de la ventana.</p>
+    <div class="charts">
+      <img src="../assets/charts/trayectoria_raton.png" alt="Mouse trajectory coloured by speed" loading="lazy">
+      <div class="two">
+        <img src="../assets/charts/curva_fatiga.png" alt="Accuracy and pace per page, fatigue drop" loading="lazy">
+        <img src="../assets/charts/contexto_sesion.png" alt="Session context timeline" loading="lazy">
+      </div>
+    </div>
+    <p class="small" style="margin-top:12px"><span lang="en">Charts use synthetic demo data; they do not belong to any person.</span><span lang="es">Las gráficas usan datos sintéticos; no corresponden a ninguna persona.</span></p>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">Applied artificial intelligence</span><span lang="es">Inteligencia artificial aplicada</span></span>
+    <h2><span lang="en">A council of experts that explains itself</span><span lang="es">Un consejo de expertos que se explica</span></h2>
+    <p class="lead" lang="en">Each test is declared as a specification and each AI as a pluggable "expert". A council combines them and shows why it reached a description. The AI classifies <b>performance patterns</b> (for example, "slow but steady" or "fast with errors"), never clinical conditions.</p>
+    <p class="lead" lang="es">Cada prueba se declara como una especificación y cada IA como un «experto» enchufable. Un consejo los combina y muestra por qué llegó a una descripción. La IA clasifica <b>patrones de desempeño</b> (por ejemplo, «lento pero estable» o «rápido con errores»), nunca condiciones clínicas.</p>
+    <div class="steps">
+      <div class="step"><h4><span lang="en">MLP network</span><span lang="es">Red MLP</span></h4><p lang="en">Keras dense network over standardized test variables; softmax over performance profiles.</p><p lang="es">Red densa en Keras sobre variables estandarizadas; softmax sobre perfiles de desempeño.</p></div>
+      <div class="step"><h4><span lang="en">Bayesian expert</span><span lang="es">Experto bayesiano</span></h4><p lang="en">Gaussian model with declared parameters; refits as real data arrives.</p><p lang="es">Modelo gaussiano con parámetros declarados; se reajusta con datos reales.</p></div>
+      <div class="step"><h4><span lang="en">Rule expert</span><span lang="es">Experto de reglas</span></h4><p lang="en">Transparent rules from the scoring criteria, readable by the psychologist.</p><p lang="es">Reglas transparentes de los criterios de calificación, legibles por el psicólogo.</p></div>
+      <div class="step"><h4><span lang="en">Biomarker expert</span><span lang="es">Experto de biomarcadores</span></h4><p lang="en">Uses kinematics and gaze; abstains when there are no signals.</p><p lang="es">Usa cinemática y mirada; se abstiene si no hay señales.</p></div>
+    </div>
+    <img src="../assets/diagrams/arquitectura.png" alt="System architecture: browser app, telemetry, face analysis, FastAPI with MLP models, PostgreSQL with row-level security" style="margin-top:28px;border-radius:var(--r);border:1px solid var(--line)" loading="lazy">
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">Validation so far</span><span lang="es">Validación hasta hoy</span></span>
+    <h2><span lang="en">Results and limits</span><span lang="es">Resultados y límites</span></h2>
+    <div class="stats">
+      <div class="stat"><b data-count="92">92</b><span lang="en">real evaluations</span><span lang="es">evaluaciones reales</span></div>
+      <div class="stat"><b data-count="71">71</b><span lang="en">healthy adult participants</span><span lang="es">participantes adultos sanos</span></div>
+      <div class="stat"><b>6.26</b><span lang="en">mean Corsi span, in line with adult norms</span><span lang="es">span medio de Corsi, acorde a normas</span></div>
+      <div class="stat"><b data-count="22">22</b><span lang="en">tests and games running end to end</span><span lang="es">pruebas y juegos de punta a punta</span></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3><span lang="en">What we tested</span><span lang="es">Qué probamos</span></h3>
+        <ul class="credits" style="columns:1">
+          <li lang="en">Full flow (login → test → save → report → history → Excel) automated in an isolated environment: 19 of 21 runs passed; failures were in the test script and were fixed.</li>
+          <li lang="es">Flujo completo (ingreso → prueba → guardado → informe → historial → Excel) automatizado en un entorno aislado: 19 de 21 pasaron; los fallos eran del script de prueba y se corrigieron.</li>
+          <li lang="en">Data isolation: another account sees 0 of 19 evaluations (row-level security).</li>
+          <li lang="es">Aislamiento de datos: otra cuenta ve 0 de 19 evaluaciones (seguridad por fila).</li>
+          <li lang="en">Resilient saving: with the server down, the evaluation stays on the device and is sent later.</li>
+          <li lang="es">Guardado resistente: con el servidor caído, la evaluación queda en el equipo y se envía después.</li>
+          <li lang="en">Children's games: ~2,300 random clicks with no script errors; mobile layout at 390 px.</li>
+          <li lang="es">Juegos infantiles: ~2.300 clics aleatorios sin errores; diseño móvil a 390 px.</li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="en">Declared limits</span><span lang="es">Límites declarados</span></h3>
+        <ul class="credits" style="columns:1">
+          <li lang="en">Healthy adults only; no clinical validation with diagnosed patients yet.</li>
+          <li lang="es">Solo adultos sanos; aún sin validación clínica con pacientes diagnosticados.</li>
+          <li lang="en">Crossed Lines has no own norms yet; the report states it.</li>
+          <li lang="es">Líneas Cruzadas aún no tiene normas propias; el informe lo dice.</li>
+          <li lang="en">Children's AI trained on synthetic data; it needs real data.</li>
+          <li lang="es">La IA infantil se entrenó con datos sintéticos; necesita datos reales.</li>
+          <li lang="en">Mouse input adds motor time compared with a pencil (Fitts' law); the models account for it.</li>
+          <li lang="es">El ratón añade tiempo motor frente al lápiz (ley de Fitts); los modelos lo tienen en cuenta.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRIBUTION -->
+<section id="contribution">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">Own contribution and third-party resources</span><span lang="es">Aporte propio y recursos de terceros</span></span>
+    <h2><span lang="en">What we built, and what we used</span><span lang="es">Qué construimos y qué usamos</span></h2>
+    <div class="two">
+      <div>
+        <h3><span lang="en">Built by the author</span><span lang="es">Hecho por el autor</span></h3>
+        <ul class="credits" style="columns:1">
+          <li><span lang="en">Design and code of all 22 tests and games, their scoring and reports</span><span lang="es">Diseño y código de las 22 pruebas y juegos, su calificación e informes</span></li>
+          <li><span lang="en">60 Hz telemetry, kinematic and tremor descriptors, session-context timeline</span><span lang="es">Telemetría a 60 Hz, descriptores cinemáticos y de temblor, línea de tiempo de contexto</span></li>
+          <li><span lang="en">AI expert council, training of the MLP models and synthetic data generators</span><span lang="es">Consejo de expertos de IA, entrenamiento de las redes MLP y generadores de datos sintéticos</span></li>
+          <li><span lang="en">Backend API, database security policies, resilient saving, Excel reports</span><span lang="es">API del backend, políticas de seguridad de la base de datos, guardado resistente, informes Excel</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span lang="en">Third-party tools (acknowledged)</span><span lang="es">Herramientas de terceros (reconocidas)</span></h3>
+        <ul class="credits" style="columns:1">
+          <li>MediaPipe Face Mesh (Google) · <span lang="en">face landmarks</span><span lang="es">puntos faciales</span></li>
+          <li>TensorFlow / Keras, scikit-learn · <span lang="en">model training</span><span lang="es">entrenamiento de modelos</span></li>
+          <li>FastAPI, openpyxl · <span lang="en">backend and Excel</span><span lang="es">backend y Excel</span></li>
+          <li>Supabase (PostgreSQL) · <span lang="en">database and auth</span><span lang="es">base de datos y acceso</span></li>
+          <li>Three.js · <span lang="en">3D brain on the home screen</span><span lang="es">cerebro 3D de la portada</span></li>
+          <li><span lang="en">AI coding assistants were used during development; all design decisions and their verification are the author's.</span><span lang="es">Se usaron asistentes de programación con IA durante el desarrollo; las decisiones de diseño y su verificación son del autor.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETHICS -->
+<section id="ethics">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">Principles</span><span lang="es">Principios</span></span>
+    <h2><span lang="en">Ethics and privacy by design</span><span lang="es">Ética y privacidad por diseño</span></h2>
+    <div class="steps">
+      <div class="step"><h4><span lang="en">Never replaces</span><span lang="es">Nunca reemplaza</span></h4><p lang="en">MecaPsi describes; the professional interprets and decides.</p><p lang="es">MecaPsi describe; el profesional interpreta y decide.</p></div>
+      <div class="step"><h4><span lang="en">Precision over promises</span><span lang="es">Precisión antes que promesas</span></h4><p lang="en">Where a test has no norms, the report says so.</p><p lang="es">Donde una prueba no tiene normas, el informe lo dice.</p></div>
+      <div class="step"><h4><span lang="en">Consent</span><span lang="es">Consentimiento</span></h4><p lang="en">Camera and screen recording are optional and require explicit permission.</p><p lang="es">Cámara y grabación de pantalla son opcionales y requieren permiso explícito.</p></div>
+      <div class="step"><h4><span lang="en">Isolation</span><span lang="es">Aislamiento</span></h4><p lang="en">Each psychologist sees only their own patients. Public sign-up is closed.</p><p lang="es">Cada psicólogo ve solo a sus pacientes. El registro público está cerrado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap reveal">
+    <span class="eyebrow"><span lang="en">Team and references</span><span lang="es">Equipo y referencias</span></span>
+    <h2><span lang="en">Who is behind it</span><span lang="es">Quién está detrás</span></h2>
+    <div class="team">
+      <div>
+        <h3>Dilan Alejandro Lamus Pabón</h3>
+        <p lang="en">Mechatronics Engineering student, Universidad de Pamplona. Author and exhibitor of the project at the XIX Robotics Olympiad.</p>
+        <p lang="es">Estudiante de Ingeniería Mecatrónica, Universidad de Pamplona. Autor y expositor del proyecto en las XIX Olimpiadas de Robótica.</p>
+        <p class="small" lang="en">Research co-authors in earlier stages: Ximena Alexandra Mora Navarro and Andrea Daniela Victoria Vivas (psychology).</p>
+        <p class="small" lang="es">Coautoras de la investigación en etapas anteriores: Ximena Alexandra Mora Navarro y Andrea Daniela Victoria Vivas (psicología).</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/dillanino05-create/mecapsi-showcase">GitHub</a>
+          <a class="btn" href="https://doi.org/10.5281/zenodo.24637019">DOI · Zenodo</a>
+          <a class="btn" href="https://orcid.org/0009-0000-4076-5575">ORCID</a>
+        </div>
+      </div>
+      <div>
+        <h3><span lang="en">Track record</span><span lang="es">Trayectoria</span></h3>
+        <ul class="credits" style="columns:1">
+          <li lang="en">RedCOLSI departmental and national meetings 2026 (very good rating)</li>
+          <li lang="es">Encuentros departamental y nacional RedCOLSI 2026 (muy buena calificación)</li>
+          <li lang="en">Paper accepted at CIITEC-USAM 2026 international congress</li>
+          <li lang="es">Ponencia aceptada en el congreso internacional CIITEC-USAM 2026</li>
+          <li lang="en">Software registration filed with Colombia's National Copyright Office (in process)</li>
+          <li lang="es">Registro del software radicado ante la Dirección Nacional de Derecho de Autor (en trámite)</li>
+          <li lang="en">Archived on Zenodo (CERN) with a DOI</li>
+          <li lang="es">Archivado en Zenodo (CERN) con DOI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 MecaPsi · <span lang="en">All rights reserved. Read-only content.</span><span lang="es">Todos los derechos reservados. Contenido solo de lectura.</span>
+    · <span lang="en">Mechatronics Engineering · Universidad de Pamplona</span><span lang="es">Ingeniería Mecatrónica · Universidad de Pamplona</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.lang button');
+  function set(l){root.dataset.lang=l;root.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});try{localStorage.setItem('mp_lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('mp_lang')}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  set(q==='es'||q==='en'?q:(saved||'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var rt=document.getElementById('rt'),sp=document.getElementById('sp'),hz=document.getElementById('hz');
+  var t0=performance.now();
+  function tick(t){
+    var p=((t-t0)%6000)/6000, k=Math.min(p/.7,1);
+    var spd=Math.round(380+260*Math.sin(k*Math.PI*4)+40*Math.sin(t/90));
+    rt.textContent=Math.round(420+120*Math.sin(k*Math.PI*2.3))+' ms';
+    sp.textContent=(k<1?Math.max(spd,40):0)+' px/s';
+    hz.textContent=(Math.abs(Math.sin(k*Math.PI*4))<.25&&k<1)?(root.lang==='es'?'pausa':'pause'):(root.lang==='es'?'fluida':'fluent');
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
